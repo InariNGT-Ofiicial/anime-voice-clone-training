@@ -1,0 +1,71 @@
+{
+  "_note": "shout（崩溃尖叫）档定版配方。2026-10-20 由用户试听后从 12 个候选里选定：主路线 F、备用路线 WORLD hot+9。生成器 gen_shout.py 直接消费本文件。",
+  "name": "shout",
+  "label": "崩溃尖叫",
+  "scene": "爆仓、追悔、失控",
+  "trainset": "D:/WorkData/2026-10-19-03-29-21/out/久留美_干声_3ep/trainset",
+  "weights": {
+    "sovits": "SoVITS_weights_v2/kurumi_v2_e8_s224.pth",
+    "gpt": "GPT_weights_v2/kurumi_v2-e15.ckpt"
+  },
+  "primary": {
+    "id": "F",
+    "title": "双锚融合 + 短喊句 + seed 31",
+    "anchors": [
+      "D:/WorkData/2026-10-19-03-29-21/out/久留美_干声_3ep/trainset/ep02/久留美_0052.wav",
+      "D:/WorkData/2026-10-19-03-29-21/out/久留美_干声_3ep/trainset/ep02/久留美_0049.wav"
+    ],
+    "anchor_prompt_text_from": 0,
+    "anchor_pad_to_sec": 3.3,
+    "text": "うわああっ、もう無理むりムリ！",
+    "seed": 31,
+    "top_p": 1,
+    "temperature": 1,
+    "measured": {
+      "head_f0": 617,
+      "med_f0": 605,
+      "drop_st": 0.3,
+      "jump_pct": 19,
+      "periodicity": 0.87,
+      "env_peak": 547,
+      "dur": 3.06
+    },
+    "why_chosen": "一开口就在高音区（起句 617Hz），全句稳住不回落（605Hz），起落几乎零（+0.3st），乱跳 19% 是全部候选里最优之列。比 B（seed 7）起句更靠上、全句更稳。",
+    "artifacts": {
+      "wav": "out/久留美_shout修复/r8_fus_T2_st.wav",
+      "report": "out/久留美_shout修复/shout修复报告.html"
+    }
+  },
+  "fallback": {
+    "id": "WORLD hot +9",
+    "title": "对已有 hot 档整体修音 +9 半音",
+    "anchor": "D:/WorkData/2026-10-19-03-29-21/out/久留美_干声_3ep/trainset/ep01/久留美_0027.wav",
+    "text": "FXは危険だって、みんな言ってたのに。",
+    "shift": 9,
+    "seed": 7,
+    "top_p": 1,
+    "temperature": 1,
+    "measured": {
+      "head_f0": 618,
+      "med_f0": 548,
+      "drop_st": 2.1,
+      "jump_pct": 41,
+      "periodicity": 0.52,
+      "env_peak": 453,
+      "dur": 3.19
+    },
+    "why_chosen": "手里已经有一条 hot 输出、只嫌音区不够时用。起句 618Hz、起落 +2.1st，腔体不动（包络峰 453Hz 属正常）。周期度 0.52 说明波形本身不够干净——这是 WORLD 重合成的固有损耗，不是能靠参数补的。所以定位是「救急」，不是「首选」。",
+    "artifacts": {
+      "wav": "out/久留美_shout修复/q_hot_world9.wav"
+    },
+    "text_note": "必须与 tone_4_hot 用同一句（tone_presets.py 的 TARGET 对照句），否则复现出的指标对不上定版基线"
+  },
+  "text_rule": "短句、元音起头（う/あ/い）、带拖音「ああっ」、单句 ≤12 字。叙事句会劈（模型只能先说后喊）。",
+  "avoid": [
+    "「FXは危険だって、みんな言ってたのに」这类书面叙事句",
+    "只给 0049 单锚（缺 0052 的持续能量，尾音断）",
+    "只给 0052 单锚（前 1.5s 是低音，模型跟着先说后喊）",
+    "温度/top_p 调激烈（0.6 复读、1.3 截断）",
+    "重采样 / 相位声码器整条变调（共振峰被抬，机械感）"
+  ]
+}
